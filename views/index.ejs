@@ -1,0 +1,24 @@
+<a href="/new">construct message</a>
+
+<h1>all messages</h1>
+<span> <%= messages.length %> message(s) </span>
+
+<section>
+    <% messages.forEach(message => { %>
+        <% const user = message.user %>
+        <% const text = message.text %>
+        <% const id = message.id %>
+    
+        <p> text length: <%= text.length %> </p>
+
+        <div><%= user %></div>
+        <div> >
+            <%= helpers.isTextTooLong(text)
+              ? helpers.truncatedText(text) + "..."
+              : text 
+            %>
+        </div>
+    
+        <a href="/message/<%=id%>">→</a>
+    <% }); %>
+</section>
